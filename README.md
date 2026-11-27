@@ -19,7 +19,7 @@ inventer. Chaque séance ajoute un morceau **visible dans le navigateur**.
 |---|---|---|---|
 | `diapo-1.md` | **La page d'accueil** | les 151 premiers Pokémon en cartes | ✅ écrit, vérifié |
 | `diapo-2.md` | **La fiche d'un Pokémon** | une fiche par Pokémon avec son nom français et ses types, et les erreurs (Pokémon introuvable, API en panne) | ✅ écrit, vérifié |
-| `diapo-3.md` | **Filtres et graphique** | une recherche, un filtre par type, un graphique des statistiques | à écrire |
+| `diapo-3.md` | **Filtres et graphique** | une recherche, un filtre par type, un graphique des statistiques | ✅ écrit, vérifié |
 | `diapo-tp2.md` | **TP de la séance 2** (1h30) | la fiche complète : talents cachés, taille, stats, espèce, évolutions | ✅ écrit, corrigé testé |
 
 ## Lancer
@@ -28,6 +28,7 @@ inventer. Chaque séance ajoute un morceau **visible dans le navigateur**.
 npm install
 npm run dev:1        # http://localhost:3030
 npm run dev:2        # la séance 2
+npm run dev:3        # la séance 3
 ```
 
 `http://localhost:3030/presenter` sur ton écran (les notes), `http://localhost:3030`
@@ -205,17 +206,89 @@ Corrigé testé le 19/11/2026 contre la vraie API : `/pokemon/1`, `25`
 (Pichu → Pikachu → Raichu), `133` (Évoli), `144` (Légendaire, sans
 évolution), `151` (Fabuleux), `ivysaur` (par le nom), `9999` et `abc` (404).
 
+## Diapo 3 · Recherche, types et graphique
+
+**44 slides, 7 étapes, 2 pauses.** Tout le monde repart du **corrigé du
+TP 2** (branche `tp-2`, cloné dans `pokedex-s3`) : le même code pour toute
+la salle, et les captures correspondent pour tous.
+
+| Étape | Ce qu'ils écrivent | Ce qu'ils voient | Slides | Durée |
+|---|---|---|---|---|
+| | Ouverture : le site final, le clone du corrigé, le schéma | | 1–5 | 15 min |
+| **1** | rien : `go run .` et le tour du corrigé | l'accueil du TP 2 | 6–8 | 15 min |
+| **2** | un `<form>` avec `name="q"` + le CSS `.recherche` | `/?q=char`, toujours 151 Pokémon | 9–11 | 15 min |
+| **3** | `rechercher` (`strings.Contains`, `ToLower`), `r.URL.Query().Get("q")`, `{{else}}` | 3 Pokémon pour `char` | 12–16 | 35 min |
+| | Pause | | 17 | 10 min |
+| **4** | `PageAccueil` (`Recherche`, `Pokemons`), `value="{{.Recherche}}"` | `char` reste dans la barre | 18–21 | 20 min |
+| **5** | `Membre`, `PokemonsDuType`, `getType` (4e endpoint), `filtrerParType`, `?type=` | les 12 Pokémon de feu | 22–27 | 45 min |
+| | Pause | | 28 | 10 min |
+| **6** | `tousLesTypes`, les badges de l'accueil, les badges de la fiche en liens | un badge par type, cliquable | 29–33 | 25 min |
+| **7** | un `<canvas>` + Chart.js (radar) à la place des barres du TP 2 | le graphique des statistiques | 34–39 | 35 min |
+| | Qui fait quoi, dépannage, 3 bonus, bilan | | 40–44 | 15 min |
+| | | | | **≈ 240 min** |
+
+### Avant la séance 3
+
+- **Pousser la branche `seance-3`** du dépôt Pokédex : le projet de fin de
+  séance, annoncé slide 40. La branche `tp-2` est déjà en ligne.
+- Vérifier que le réseau de l'école laisse passer **`cdn.jsdelivr.net`** :
+  Chart.js y est chargé (étape 7).
+
+### Les choix « au plus simple »
+
+- **Tout se passe sur l'accueil** : `/?q=char` et `/?type=fire` sont deux
+  paramètres de la même page, lus avec `r.URL.Query().Get(…)`. Pas de
+  nouvelle route, et les deux filtres se combinent (`/?q=char&type=fire`).
+- **On filtre en Go**, sur la liste des 151 : une boucle, un `if`, un
+  `append`. `rechercher` et `filtrerParType` ont la même forme.
+- **La recherche porte sur le nom anglais** (celui de la liste). Les noms
+  français demanderaient 151 appels à l'API.
+- **Le type ne donne que des noms** (et tous les Pokémon du type, 109 pour
+  `fire`) : on garde ceux de nos 151 **dont le nom est dans le type**. Deux
+  boucles imbriquées, pas de `map`, pas de découpage d'URL. `Membre`
+  réutilise la struct `Nom` de la séance 2.
+- **`type` est un mot réservé** : les variables s'appellent `nomType` et
+  `leType` (c'est dit sur la slide).
+- **Une liste de types écrite en Go** (`tousLesTypes`, 17 types) plutôt que
+  `/type` de l'API, qui renvoie aussi `dark` (aucun des 151), `stellar`,
+  `unknown`. Les couleurs `.fire`, `.water`… existent déjà dans le CSS du
+  corrigé.
+- **Un type inconnu** (`/?type=abc`) : l'API répond 404, `appelerAPI` renvoie
+  une liste vide, la page affiche « Aucun Pokémon trouvé ». Pas de page
+  d'erreur à ajouter.
+- **Chart.js 4.4.1 depuis jsDelivr, version fixée**, en radar. `html/template`
+  écrit les données dans le `<script>` : il met tout seul les guillemets
+  autour des textes (`"hp"`, `"Bulbizarre"`). La slide 38 montre la vraie
+  sortie.
+- **Le graphique remplace les barres CSS du TP 2.** Les règles `.stats` et
+  `.barre` restent dans le CSS, inutilisées.
+- **Le CSS arrive avec chaque étape** (2 et 6), avant le bloc « Sur
+  téléphone », au lieu d'une étape CSS à la fin : le corrigé a déjà tout le
+  reste.
+
+### Code vérifié
+
+Les 7 versions du projet ont été compilées (`go vet`, `gofmt`), lancées et
+photographiées avec Go 1.27 contre la vraie API, le 27/11/2026. Testé :
+`/`, `/?q=char` (3), `/?q=CHAR` (3), `/?q=zzz` (0, « Aucun Pokémon
+trouvé »), `/?type=fire` (12), `/?type=fairy` (5), `/?type=abc` (0),
+`/?q=char&type=fire` (3), `/pokemon/1`, `/pokemon/pikachu`, `/pokemon/133`
+(200), `/pokemon/9999`, `/pokemon/abc`, `/nimportequoi` (404). Le graphique
+s'affiche sans erreur dans la console. Les trois bonus aussi : `/?q=25`
+trouve Pikachu, le champ caché garde le type, l'échelle fixe en radar et en
+barres (capture `s3-bonus-barres.png`).
+
 ## Couverture du syllabus
 
 | Objectif | Séance |
 |---|---|
 | Consommer une API REST en Go | ✅ 1 (étape 4) |
-| Parser et structurer du JSON | ✅ 1 (étape 4) · ✅ JSON imbriqué et plusieurs endpoints : 2 (étapes 3, 4) |
-| Templates Go pour du HTML dynamique | ✅ 1 (étapes 3, 5, 6) · ✅ 2 (étapes 3, 4) |
-| Séparation frontend/backend | ✅ 1 (Go / templates / static) · ✅ 2 (slide « qui fait quoi ») |
+| Parser et structurer du JSON | ✅ 1 (étape 4) · ✅ JSON imbriqué et plusieurs endpoints : 2 (étapes 3, 4) · ✅ 3 (étape 5) |
+| Templates Go pour du HTML dynamique | ✅ 1 (étapes 3, 5, 6) · ✅ 2 (étapes 3, 4) · ✅ 3 (étapes 3, 4, 6, 7) |
+| Séparation frontend/backend | ✅ 1 (Go / templates / static) · ✅ 2 (slide « qui fait quoi ») · ✅ 3 (Go / templates / Chart.js) |
 | Erreurs HTTP (404, 500, timeout) | ✅ 2 (étapes 5, 6) |
-| Filtres (le syllabus dit : géolocalisation, dates, relations) | 3 : recherche et filtre par type (`/type/{nom}`, la relation Pokémon ↔ type) |
-| Visualisations (carte, graphique) | 3 : graphique des statistiques |
+| Filtres (le syllabus dit : géolocalisation, dates, relations) | ✅ 3 : recherche (étape 3) et filtre par type (étape 5, `/type/{nom}`, la relation Pokémon ↔ type) |
+| Visualisations (carte, graphique) | ✅ 3 : graphique des statistiques avec Chart.js (étape 7) |
 
 PokéAPI n'a pas de géolocalisation : la « carte » du syllabus devient un
 graphique. Le filtre par type couvre les « relations entre entités ».
@@ -232,6 +305,7 @@ de classe. Vérifiée le 08/11/2026.
 | `/pokemon-species/1` | `names` (une traduction par langue, `fr` inclus), `flavor_text_entries` (descriptions) |
 | `/pokemon/9999`, `/pokemon/abc`, `/pokemon/0` | **404**, corps `{"status": 404, "message": "Not Found"}` |
 | `/pokemonn/1` (faute) | **400**, `Invalid endpoint` |
+| `/type/fire` | `pokemon: [{"pokemon": {"name", "url"}, "slot"}…]` : **toutes** les générations (109 pour `fire`). `/type/abc` : **404** |
 | images | `raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{id}.png` (96 px, < 1 Ko) et `…/pokemon/other/official-artwork/{id}.png` (475 px, ~120 Ko) |
 | noms | en anglais, en minuscules (`bulbasaur`, `mr-mime`, `nidoran-f`) |
 
@@ -239,12 +313,12 @@ Un cas limite, sans importance pour le cours : les formes spéciales
 (`/pokemon/10001`) existent, mais pas leur espèce sous ce numéro. La fiche
 s'affiche alors sans nom français.
 
-## Vérifier un deck · `npm run check:1`, `npm run check:2`
+## Vérifier un deck · `npm run check:1`, `npm run check:2`, `npm run check:3`
 
 Build le deck, puis ouvre **chaque slide dans chacun de ses états de clic**
 dans un Chromium headless et mesure les éléments qui passent sous le bord,
 le code qui déborde en largeur, et les encadrés collés. État actuel des
-diapos 1 et 2 : **aucun** des trois.
+diapos 1, 2 et 3 : **aucun** des trois.
 
 **Lance-le après toute modification** : les slides de code tiennent grâce à
 un `<style>` local qui réduit la police. Quand on réduit la police d'un
@@ -282,7 +356,9 @@ code, réduire aussi son `line-height`, sinon l'interligne reste grand.
 Les captures viennent du vrai site, lancé à l'étape voulue, puis photographié
 avec Playwright (pages de texte : fenêtre de 480 px de large, zoom ×2, pour
 rester lisibles dans une demi-slide). Celles de la séance 2 commencent par
-`s2-` (`public/img/s2-etape-N.png`).
+`s2-` (`public/img/s2-etape-N.png`), celles de la séance 3 par `s3-`
+(fenêtre de 900 px, zoom ×2 ; à l'étape 7, seul le bloc Statistiques est
+photographié, après 1,8 s pour laisser Chart.js finir son animation).
 
 ## Export
 
