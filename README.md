@@ -19,8 +19,9 @@ inventer. Chaque séance ajoute un morceau **visible dans le navigateur**.
 |---|---|---|---|
 | `diapo-1.md` | **La page d'accueil** | les 151 premiers Pokémon en cartes | ✅ écrit, vérifié |
 | `diapo-2.md` | **La fiche d'un Pokémon** | une fiche par Pokémon avec son nom français et ses types, et les erreurs (Pokémon introuvable, API en panne) | ✅ écrit, vérifié |
-| `diapo-3.md` | **Filtres et graphique** | une recherche, un filtre par type, un graphique des statistiques | ✅ écrit, vérifié |
+| `diapo-3.md` | **Filtres et code rangé** | une recherche, un filtre par type, et `main.go` en partie découpé (`api.go`, `afficher`) | ✅ écrit, vérifié |
 | `diapo-tp2.md` | **TP de la séance 2** (1h30) | la fiche complète : talents cachés, taille, stats, espèce, évolutions | ✅ écrit, corrigé testé |
+| `diapo-tp3.md` | **TP de la séance 3** (1h30) | tout `main.go` rangé en fichiers, le type gardé pendant la recherche, le graphique Chart.js | ✅ écrit, corrigé testé (date limite à définir) |
 
 ## Lancer
 
@@ -29,6 +30,7 @@ npm install
 npm run dev:1        # http://localhost:3030
 npm run dev:2        # la séance 2
 npm run dev:3        # la séance 3
+npm run dev:tp3      # le TP 3
 ```
 
 `http://localhost:3030/presenter` sur ton écran (les notes), `http://localhost:3030`
@@ -206,9 +208,9 @@ Corrigé testé le 19/11/2026 contre la vraie API : `/pokemon/1`, `25`
 (Pichu → Pikachu → Raichu), `133` (Évoli), `144` (Légendaire, sans
 évolution), `151` (Fabuleux), `ivysaur` (par le nom), `9999` et `abc` (404).
 
-## Diapo 3 · Recherche, types et graphique
+## Diapo 3 · Recherche, types et code rangé
 
-**44 slides, 7 étapes, 2 pauses.** Tout le monde repart du **corrigé du
+**43 slides, 7 étapes, 2 pauses.** Tout le monde repart du **corrigé du
 TP 2** (branche `tp-2`, cloné dans `pokedex-s3`) : le même code pour toute
 la salle, et les captures correspondent pour tous.
 
@@ -223,16 +225,18 @@ la salle, et les captures correspondent pour tous.
 | **5** | `Membre`, `PokemonsDuType`, `getType` (4e endpoint), `filtrerParType`, `?type=` | les 12 Pokémon de feu | 22–27 | 45 min |
 | | Pause | | 28 | 10 min |
 | **6** | `tousLesTypes`, les badges de l'accueil, les badges de la fiche en liens | un badge par type, cliquable | 29–33 | 25 min |
-| **7** | un `<canvas>` + Chart.js (radar) à la place des barres du TP 2 | le graphique des statistiques | 34–39 | 35 min |
-| | Qui fait quoi, dépannage, 3 bonus, bilan | | 40–44 | 15 min |
+| **7** | `api.go` (le code de l'API coupé-collé), les `import` nettoyés, une fonction `afficher` à la place des 3 `template.Must` + `Execute` | le même site : rien ne change à l'écran | 34–40 | 35 min |
+| | Qui fait quoi, dépannage, bilan | | 41–43 | 15 min |
 | | | | | **≈ 240 min** |
 
 ### Avant la séance 3
 
-- **Pousser la branche `seance-3`** du dépôt Pokédex : le projet de fin de
-  séance, annoncé slide 40. La branche `tp-2` est déjà en ligne.
-- Vérifier que le réseau de l'école laisse passer **`cdn.jsdelivr.net`** :
-  Chart.js y est chargé (étape 7).
+- **Pousser les branches `seance-3` et `tp-3`** du dépôt Pokédex.
+  `seance-3` (le projet de fin de séance, annoncé slide 41) a été mise à
+  jour en local le 29/11/2026 : `api.go` + `afficher`, sans le graphique.
+  En ligne, elle contient encore l'ancienne étape 7 avec Chart.js, qui
+  donnerait le corrigé du niveau 3 du TP 3. `tp-3` (le corrigé du TP 3)
+  n'existe qu'en local. La branche `tp-2` est déjà en ligne.
 
 ### Les choix « au plus simple »
 
@@ -256,12 +260,15 @@ la salle, et les captures correspondent pour tous.
 - **Un type inconnu** (`/?type=abc`) : l'API répond 404, `appelerAPI` renvoie
   une liste vide, la page affiche « Aucun Pokémon trouvé ». Pas de page
   d'erreur à ajouter.
-- **Chart.js 4.4.1 depuis jsDelivr, version fixée**, en radar. `html/template`
-  écrit les données dans le `<script>` : il met tout seul les guillemets
-  autour des textes (`"hp"`, `"Bulbizarre"`). La slide 38 montre la vraie
-  sortie.
-- **Le graphique remplace les barres CSS du TP 2.** Les règles `.stats` et
-  `.barre` restent dans le CSS, inutilisées.
+- **On ne range qu'une partie de `main.go` en cours** : le code de l'API
+  dans `api.go` (un bloc d'un seul tenant, si les slides ont été suivies),
+  et une fonction `afficher` pour les 3 répétitions de `template.Must` +
+  `Execute`. Le reste du découpage est le niveau 1 du TP 3. Rien ne change
+  à l'écran : la capture de l'étape 6 sert de référence.
+- **Les `import` sont dits explicitement** : `main.go` perd
+  `encoding/json` et `time`, sinon Go refuse de démarrer. L'extension Go de
+  VS Code les range souvent toute seule à l'enregistrement : la slide le
+  signale.
 - **Le CSS arrive avec chaque étape** (2 et 6), avant le bloc « Sur
   téléphone », au lieu d'une étape CSS à la fin : le corrigé a déjà tout le
   reste.
@@ -273,10 +280,34 @@ photographiées avec Go 1.27 contre la vraie API, le 27/11/2026. Testé :
 `/`, `/?q=char` (3), `/?q=CHAR` (3), `/?q=zzz` (0, « Aucun Pokémon
 trouvé »), `/?type=fire` (12), `/?type=fairy` (5), `/?type=abc` (0),
 `/?q=char&type=fire` (3), `/pokemon/1`, `/pokemon/pikachu`, `/pokemon/133`
-(200), `/pokemon/9999`, `/pokemon/abc`, `/nimportequoi` (404). Le graphique
-s'affiche sans erreur dans la console. Les trois bonus aussi : `/?q=25`
-trouve Pikachu, le champ caché garde le type, l'échelle fixe en radar et en
-barres (capture `s3-bonus-barres.png`).
+(200), `/pokemon/9999`, `/pokemon/abc`, `/nimportequoi` (404).
+
+Étape 7 retestée le 29/11/2026 après le découpage (`api.go` + `afficher`) :
+`go vet` sans erreur, mêmes résultats (151, 3, 12, 3 cartes, fiche, 404).
+Erreurs vérifiées pour la slide de dépannage : `"time" imported and not
+used`, `undefined: getPokemons` (avec `go run main.go`), et
+`open templates/templates/index.html` (préfixe écrit deux fois).
+
+## TP 3 · Le Pokédex rangé
+
+**10 slides, 1h30, en groupe de 3**, sur le dossier `pokedex-s3` de la
+séance 3. Pas de bonus.
+
+| Niveau | Consigne | Corrigé (dans les notes) |
+|---|---|---|
+| **1** | ranger tout `main.go` : `main.go` ne garde que `main` | `modeles.go`, `francais.go`, `filtres.go`, `pages.go` (+ `api.go` du cours) |
+| **2** | garder le type pendant la recherche | `<input type="hidden" name="type" value="{{.Type}}">` |
+| **3** | le graphique radar des statistiques (Chart.js), squelette du script donné | l'ancienne étape 7 de la séance 3 |
+
+Corrigé testé le 29/11/2026 : le découpage complet passe `go vet`, `main.go`
+fait 17 lignes. `/?q=pi` donne 9 Pokémon, `/?q=pi&type=electric` Pikachu
+seul, `/?q=pi&type=fire` Vulpix et Rapidash. Le graphique écrit bien
+`labels: ["hp", …]`, `label: "Bulbizarre"`, `data: [ 45 , … ]`.
+
+- Vérifier que le réseau de l'école laisse passer **`cdn.jsdelivr.net`** :
+  Chart.js y est chargé (niveau 3).
+- La recherche par numéro (ancien bonus 2) et l'échelle fixe / les barres
+  (ancien bonus 3) ont été retirées. `s3-bonus-barres.png` ne sert plus.
 
 ## Couverture du syllabus
 
@@ -284,11 +315,11 @@ barres (capture `s3-bonus-barres.png`).
 |---|---|
 | Consommer une API REST en Go | ✅ 1 (étape 4) |
 | Parser et structurer du JSON | ✅ 1 (étape 4) · ✅ JSON imbriqué et plusieurs endpoints : 2 (étapes 3, 4) · ✅ 3 (étape 5) |
-| Templates Go pour du HTML dynamique | ✅ 1 (étapes 3, 5, 6) · ✅ 2 (étapes 3, 4) · ✅ 3 (étapes 3, 4, 6, 7) |
-| Séparation frontend/backend | ✅ 1 (Go / templates / static) · ✅ 2 (slide « qui fait quoi ») · ✅ 3 (Go / templates / Chart.js) |
+| Templates Go pour du HTML dynamique | ✅ 1 (étapes 3, 5, 6) · ✅ 2 (étapes 3, 4) · ✅ 3 (étapes 3, 4, 6) |
+| Séparation frontend/backend | ✅ 1 (Go / templates / static) · ✅ 2 (slide « qui fait quoi ») · ✅ 3 (Go / templates / CSS, et `main.go` découpé par rôle à l'étape 7) |
 | Erreurs HTTP (404, 500, timeout) | ✅ 2 (étapes 5, 6) |
 | Filtres (le syllabus dit : géolocalisation, dates, relations) | ✅ 3 : recherche (étape 3) et filtre par type (étape 5, `/type/{nom}`, la relation Pokémon ↔ type) |
-| Visualisations (carte, graphique) | ✅ 3 : graphique des statistiques avec Chart.js (étape 7) |
+| Visualisations (carte, graphique) | ✅ TP 3 : graphique des statistiques avec Chart.js (niveau 3) |
 
 PokéAPI n'a pas de géolocalisation : la « carte » du syllabus devient un
 graphique. Le filtre par type couvre les « relations entre entités ».

@@ -1,9 +1,9 @@
 ---
 theme: default
-title: "Pokédex · Séance 3 · Recherche, types et graphique"
+title: "Pokédex · Séance 3 · Recherche, types et code rangé"
 info: |
   ## Pokédex · Séance 3
-  Une recherche, un filtre par type, et un graphique des statistiques.
+  Une recherche, un filtre par type, et un main.go découpé en fichiers.
   Cours 4h · Bachelor 1
 class: text-center
 transition: slide-left
@@ -23,7 +23,7 @@ drawings:
 
 # Pokédex
 
-<p class="big">Aujourd'hui : une recherche, un filtre par type,<br/>et un graphique des statistiques</p>
+<p class="big">Aujourd'hui : une recherche, un filtre par type,<br/>et un code bien rangé</p>
 
 <div class="abs-br m-6 text-sm">
   <span class="kbd">→</span> avancer · <span class="kbd">d</span> thème clair / sombre
@@ -59,10 +59,10 @@ Sur l'accueil :
 - les **types** : un clic sur Fire, il reste les 12 Pokémon de feu
 
 <div class="box info mt-5">
-<span class="box-label">Et sur la fiche</span>
+<span class="box-label">Et dans le code</span>
 
-Les statistiques deviennent un **vrai graphique**, dessiné par une
-bibliothèque JavaScript.
+`main.go` est devenu **trop long**. On commence à le **ranger** en
+plusieurs fichiers.
 
 </div>
 
@@ -71,7 +71,8 @@ bibliothèque JavaScript.
 </div>
 
 <!--
-Vraie capture du site en fin d'étape 6. Le graphique est à l'étape 7.
+Vraie capture du site en fin d'étape 6. L'étape 7 ne change rien à
+l'écran : elle range le code.
 -->
 
 ---
@@ -171,7 +172,7 @@ Le même schéma qu'aux séances 1 et 2. Pour le type, Go fait un appel de plus
   <div><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <div class="box info mt-10 text-left">
@@ -184,8 +185,11 @@ Le même schéma qu'aux séances 1 et 2. Pour le type, Go fait un appel de plus
 </div>
 
 <!--
-Étapes 2 à 4 : la recherche. Étapes 5 et 6 : les types. Étape 7 : le
-graphique.
+Étapes 2 à 4 : la recherche. Étapes 5 et 6 : les types. Étape 7 : on
+range main.go en plusieurs fichiers (rien ne change à l'écran).
+
+Le graphique des statistiques n'est plus dans le cours : il est dans le
+TP 3.
 -->
 
 ---
@@ -203,7 +207,7 @@ class: text-center
   <div><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <p class="mt-8">À la fin : le corrigé tourne sur <code>localhost:8080</code></p>
@@ -287,8 +291,8 @@ Par rapport à votre séance 2, le corrigé ajoute :
 
 <div class="box good mt-4">
 
-Aujourd'hui, on ne touche **qu'à l'accueil** (étapes 2 à 6) et au **bloc
-Statistiques** de la fiche (étape 7).
+Aujourd'hui, on travaille surtout sur **l'accueil** (étapes 2 à 6), puis
+on **range `main.go`** (étape 7).
 
 </div>
 
@@ -323,7 +327,7 @@ class: text-center
   <div><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <p class="mt-8">À la fin : on tape <code>char</code>, et l'adresse devient <code>/?q=char</code></p>
@@ -481,7 +485,7 @@ class: text-center
   <div><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <p class="mt-8">À la fin : <code>/?q=char</code> n'affiche plus que 3 Pokémon</p>
@@ -744,7 +748,7 @@ class: text-center
   <div class="on"><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <p class="mt-8">À la fin : après la recherche, <code>char</code> reste écrit dans la barre</p>
@@ -768,18 +772,8 @@ type PageAccueil struct {
 }
 ```
 
-<div class="box info mt-4">
-
-Comme `PagePokemon` en séance 2 : `Execute` n'accepte **qu'une seule
-donnée**. On range la recherche **et** la liste dans une struct.
-
-</div>
-
-</div>
-
-<div>
-
-**2.** À la fin de `accueil`, remplacez les deux dernières lignes par :
+**2.** Dans `accueil`, **juste au-dessus** de la ligne `tmpl := …`,
+ajoutez :
 
 <div class="file">main.go</div>
 
@@ -788,11 +782,26 @@ donnée**. On range la recherche **et** la liste dans une struct.
 		Recherche: recherche,
 		Pokemons:  pokemons,
 	}
-
-	tmpl := template.Must(template.ParseFiles("templates/index.html"))
-	tmpl.Execute(w, page)
-}
 ```
+
+</div>
+
+<div>
+
+**3.** Sur la **dernière ligne** de `accueil`, `pokemons` devient
+**`page`** :
+
+<div class="file">main.go</div>
+
+```go
+	tmpl.Execute(w, page)
+```
+
+<div class="box trap mt-4">
+
+Oublié le 3 ? Go refuse de démarrer : `declared and not used: page`.
+
+</div>
 
 <div class="box trap mt-4">
 
@@ -810,6 +819,9 @@ liste devient `.Pokemons`. On met à jour juste après.
 </style>
 
 <!--
+Comme PagePokemon en séance 2 : Execute n'accepte qu'une seule donnée. On
+range la recherche et la liste dans une struct.
+
 Le même principe que PagePokemon : "tout ce dont la page a besoin". On y
 ajoutera deux champs aux étapes 5 et 6.
 -->
@@ -929,7 +941,7 @@ class: text-center
   <div><b>4</b>Garder la recherche</div>
   <div class="on"><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <p class="mt-8">À la fin : <code>/?type=fire</code> affiche les 12 Pokémon de type feu</p>
@@ -1160,8 +1172,23 @@ séance 2.
 	}
 ```
 
-**2.** Dans `PageAccueil`, ajoutez `Type string`. Dans `page`, ajoutez
-`Type: nomType,` :
+**2.** Dans la struct `PageAccueil`, ajoutez la ligne `Type` :
+
+<div class="file">main.go</div>
+
+```go
+type PageAccueil struct {
+	Recherche string
+	Type      string
+	Pokemons  []Pokemon
+}
+```
+
+</div>
+
+<div>
+
+**3.** Dans `page`, en bas de `accueil`, ajoutez la ligne `Type` :
 
 <div class="file">main.go</div>
 
@@ -1173,11 +1200,7 @@ séance 2.
 	}
 ```
 
-</div>
-
-<div>
-
-**3.** Dans `index.html`, remplacez le compteur :
+**4.** Dans `index.html`, remplacez le compteur :
 
 <div class="file">templates/index.html</div>
 
@@ -1188,18 +1211,7 @@ séance 2.
 </p>
 ```
 
-<div class="box info mt-4">
-
-Le même bloc que pour la recherche, avec **un appel à l'API** en plus. Si
-l'API ne répond pas : la page 500 de la séance 2.
-
-</div>
-
-<div class="box info mt-4">
-
 `{{if .Type}}…{{end}}` : affiché **seulement** si on a choisi un type.
-
-</div>
 
 </div>
 
@@ -1208,15 +1220,12 @@ l'API ne répond pas : la page 500 de la séance 2.
 <style>
 h1 { margin-bottom: 0.3rem; }
 .slidev-layout pre.slidev-code { font-size: 0.5rem !important; line-height: 1.32 !important; }
+.grid > div > :last-child { margin-bottom: 0; }
 </style>
 
 <!--
-La struct complète à ce stade :
-type PageAccueil struct {
-	Recherche string
-	Type      string
-	Pokemons  []Pokemon
-}
+Le bloc du 1 : le même que pour la recherche, avec un appel à l'API en
+plus. Si l'API ne répond pas : la page 500 de la séance 2.
 
 Un type qui n'existe pas (/?type=abc) : l'API répond 404, appelerAPI renvoie
 nil et une liste vide. On affiche "0 Pokémon" et "Aucun Pokémon trouvé".
@@ -1278,7 +1287,7 @@ layout: center
 
 # Pause · 10 minutes
 
-<p class="big">Au retour : des types cliquables, puis le graphique.</p>
+<p class="big">Au retour : des types cliquables, puis on range le code.</p>
 
 ---
 class: text-center
@@ -1295,7 +1304,7 @@ class: text-center
   <div><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div class="on"><b>6</b>Des types cliquables</div>
-  <div><b>7</b>Le graphique</div>
+  <div><b>7</b>Ranger le code</div>
 </div>
 
 <p class="mt-8">À la fin : un badge par type sur l'accueil, et les badges de la fiche sont des liens</p>
@@ -1318,8 +1327,24 @@ var tousLesTypes = []string{"normal", "fire", "water", "grass",
 	"psychic", "bug", "rock", "ghost", "dragon", "steel", "fairy"}
 ```
 
-**2.** Dans `PageAccueil`, ajoutez `Types []string`. Dans `page`, ajoutez
-`Types: tousLesTypes,` :
+**2.** Dans la struct `PageAccueil`, ajoutez la ligne `Types` :
+
+<div class="file">main.go</div>
+
+```go
+type PageAccueil struct {
+	Recherche string
+	Type      string
+	Types     []string
+	Pokemons  []Pokemon
+}
+```
+
+</div>
+
+<div>
+
+**3.** Dans `page`, en bas de `accueil`, ajoutez la ligne `Types` :
 
 <div class="file">main.go</div>
 
@@ -1332,27 +1357,11 @@ var tousLesTypes = []string{"normal", "fire", "water", "grass",
 	}
 ```
 
-</div>
-
-<div>
-
 | On écrit | Ça veut dire |
 | --- | --- |
 | `[]string{…}` | une liste de textes, écrite directement |
 | `var` en dehors d'une fonction | une variable **pour tout le programme** |
-
-<div class="box info mt-4">
-
-Les 17 types de nos 151 Pokémon, avec **les noms de l'API** : `fire`, pas
-`feu`.
-
-</div>
-
-<div class="box trap mt-4">
-
-Pas de `dark` : aucun des 151 premiers Pokémon n'est de ce type.
-
-</div>
+| `"fire"` | les noms de **l'API**, pas `feu` |
 
 </div>
 
@@ -1364,6 +1373,9 @@ h1 { margin-bottom: 0.3rem; }
 </style>
 
 <!--
+Les 17 types de nos 151 Pokémon. Pas de dark : aucun des 151 premiers
+Pokémon n'est de ce type.
+
 On pourrait demander la liste à l'API (/type), mais elle contient aussi des
 types inutiles ici (dark, stellar, unknown) : une liste écrite à la main est
 plus simple.
@@ -1379,7 +1391,8 @@ Le var client du corrigé est déjà une variable de ce genre.
 
 <div>
 
-Dans `index.html`, **entre** le formulaire et le compteur :
+Dans `index.html`, **juste sous** la ligne `</form>`, au-dessus de
+`<p class="compteur">`, ajoutez :
 
 <div class="file">templates/index.html</div>
 
@@ -1451,18 +1464,23 @@ text-decoration: none enlève le soulignement des liens.
 
 # Les badges de la fiche
 
-Dans `fiche.html`, le badge du type devient un **lien** :
+Dans `fiche.html`, à la **ligne 40** (dans `<ul class="types">`),
+**remplacez** la ligne `<li …>` :
 
-<div class="file">templates/fiche.html</div>
+<div class="file">templates/fiche.html · avant</div>
 
 ```html
-<ul class="types">
-  {{range .Pokemon.Types}}
-    <li>
-      <a class="type {{.Type.Name}}" href="/?type={{.Type.Name}}">{{.Type.Name}}</a>
-    </li>
-  {{end}}
-</ul>
+<li class="type {{.Type.Name}}">{{.Type.Name}}</li>
+```
+
+par ces trois lignes, où le badge devient un **lien** :
+
+<div class="file">templates/fiche.html · après</div>
+
+```html
+<li>
+  <a class="type {{.Type.Name}}" href="/?type={{.Type.Name}}">{{.Type.Name}}</a>
+</li>
 ```
 
 <div class="grid grid-cols-2 gap-8 mt-4">
@@ -1482,6 +1500,11 @@ feu**.
 </div>
 
 </div>
+
+<p v-pre class="text-xs opacity-70 mt-2">
+Du rouge sur <code>style="width: {{.BaseStat}}px"</code> (ligne 82) ? Pas une erreur :
+VS Code ne connaît pas les <code>{{…}}</code>, Go les remplace avant le navigateur.
+</p>
 
 <style>
 .slidev-layout pre.slidev-code { font-size: 0.66rem !important; }
@@ -1537,7 +1560,7 @@ class: text-center
 
 <div class="step-num">Étape 7</div>
 
-# Le graphique
+# Ranger le code
 
 <div class="steps mt-6">
   <div><b>1</b>Le corrigé du TP 2</div>
@@ -1546,44 +1569,50 @@ class: text-center
   <div><b>4</b>Garder la recherche</div>
   <div><b>5</b>Les Pokémon d'un type</div>
   <div><b>6</b>Des types cliquables</div>
-  <div class="on"><b>7</b>Le graphique</div>
+  <div class="on"><b>7</b>Ranger le code</div>
 </div>
 
-<p class="mt-8">À la fin : les statistiques de la fiche sont un graphique en toile d'araignée</p>
+<p class="mt-8">À la fin : <code>main.go</code> est plus court, et le site marche exactement pareil</p>
 
 ---
 
-# Un graphique avec Chart.js
+# `main.go` est trop long
 
 <div class="grid grid-cols-2 gap-8 mt-4 text-left">
 
 <div>
 
-**Chart.js** est une **bibliothèque JavaScript** : du code déjà écrit, qui
-dessine des graphiques dans la page.
+Votre `main.go` fait **plus de 300 lignes** : les structs, les appels à
+l'API, les filtres, les pages… **tout est mélangé**.
 
-1. le HTML prévoit **une zone de dessin** : un `<canvas>`
-2. une ligne charge **Chart.js** depuis Internet
-3. un petit script lui donne **les données** : les noms des statistiques,
-   et leurs valeurs
+Pour retrouver une fonction, il faut faire défiler tout le fichier.
+
+<div class="box info mt-6">
+<span class="box-label">La règle de Go</span>
+
+Tous les fichiers `.go` d'un dossier qui commencent par **`package main`**
+forment **un seul programme**. Une fonction d'un fichier s'utilise dans
+les autres, **sans rien importer**.
+
+</div>
 
 </div>
 
 <div>
 
 <div class="box good">
-<span class="box-label">Qui fait quoi</span>
+<span class="box-label">Deux bonnes pratiques</span>
 
-**Go** va chercher les statistiques dans l'API.<br/>
-**Le template** les écrit dans le script.<br/>
-**Chart.js** dessine, dans le navigateur.
+1. **Un fichier par rôle** : tout ce qui parle à l'API va dans `api.go`
+2. **Ne pas se répéter** : le code écrit 3 fois devient une fonction
 
 </div>
 
-<div class="box info mt-4">
+<div class="box trap mt-4">
+<span class="box-label">La règle d'or</span>
 
-Aucune ligne de Go aujourd'hui : les statistiques sont **déjà** dans
-`PagePokemon` depuis le TP 2.
+On **range**, on ne **change** rien : à la fin, le site doit marcher
+**exactement** comme avant.
 
 </div>
 
@@ -1592,112 +1621,78 @@ Aucune ligne de Go aujourd'hui : les statistiques sont **déjà** dans
 </div>
 
 <!--
-Le seul JavaScript du cours, et il est recopié : on ne demande pas de
-comprendre Chart.js, seulement d'y brancher les données de Go.
+Le mot : factoriser (ou refactoriser). On améliore le code sans changer ce
+que fait le programme.
 
-Il faut Internet pour charger Chart.js (cdn.jsdelivr.net). Le vérifier sur
-le réseau de l'école avant la séance.
+Aujourd'hui, on ne range qu'une partie, pour montrer la méthode. Le reste
+(les structs, les filtres, les pages) est le niveau 1 du TP 3.
+
+C'est pour ça qu'on lance go run . depuis la séance 1 : le point veut dire
+« tout le dossier ».
+
+POUR TOI : ≈ découper en modules, sauf qu'en Go le package est le dossier :
+pas d'import entre fichiers du même dossier.
 -->
 
 ---
 
-# La zone de dessin
+# Créez `api.go`
 
 <div class="grid grid-cols-2 gap-8 mt-2">
 
 <div>
 
-Dans `fiche.html`, dans le bloc **Statistiques**, remplacez **toute** la
-liste `<ul class="stats">` … `</ul>` par une seule ligne :
+**1.** Dans VS Code, créez un fichier **`api.go`** à côté de `main.go`, et
+écrivez :
 
-<div class="file">templates/fiche.html</div>
+<div class="file">api.go</div>
 
-```html
-<section class="bloc">
-  <h2>Statistiques</h2>
-  <canvas id="graphique"></canvas>
-</section>
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"strings"
+	"time"
+)
 ```
+
+<div class="box info mt-4">
+
+`package main`, comme dans `main.go` : c'est ce qui en fait **le même
+programme**.
+
+</div>
 
 </div>
 
 <div>
 
-<div class="box info">
+**2.** Dans `main.go`, **coupez** (<span class="kbd">Ctrl</span> +
+<span class="kbd">X</span>) tout le bloc qui va de cette ligne :
 
-**`<canvas>`** : une zone vide, dans laquelle on peut dessiner.
-
-**`id="graphique"`** : son nom. Le script s'en sert pour la retrouver.
-
-</div>
-
-<div class="box trap mt-4">
-
-Les barres du TP 2 disparaissent : le graphique les **remplace**.
-
-</div>
-
-</div>
-
-</div>
-
-<style>
-.slidev-layout pre.slidev-code { font-size: 0.62rem !important; }
-</style>
-
-<!--
-La liste à supprimer fait 10 lignes : de ul class="stats" jusqu'à son ul
-fermant, avec le range et les div de la barre.
-
-Les règles CSS .stats et .barre restent dans le CSS : elles ne servent plus,
-ce n'est pas grave.
--->
-
----
-
-# Le script
-
-<div class="grid grid-cols-5 gap-6 mt-2">
-
-<div class="col-span-3">
-
-Dans `fiche.html`, **juste avant** `</body>` :
-
-<div class="file">templates/fiche.html</div>
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script>
-  new Chart(document.getElementById("graphique"), {
-    type: "radar",
-    data: {
-      labels: [{{range .Pokemon.Stats}}{{.Stat.Name}}, {{end}}],
-      datasets: [{
-        label: {{.NomFr}},
-        data: [{{range .Pokemon.Stats}}{{.BaseStat}}, {{end}}],
-        backgroundColor: "rgba(227, 53, 13, 0.25)",
-        borderColor: "#e3350d"
-      }]
-    },
-    options: {
-      scales: { r: { beginAtZero: true } }
-    }
-  });
-</script>
+```go
+var client = &http.Client{Timeout: 5 * time.Second}
 ```
 
+jusqu'à la **fin** de `getType` :
+
+```go
+func getType(nom string) (PokemonsDuType, error) {
+	…
+}
+```
+
+**3.** **Collez**-le dans `api.go`, sous les `import`.
+
+<div class="box good mt-4">
+
+Dans ce bloc : `client`, `appelerAPI` et les 5 fonctions `get…`. Tout ce
+qui **parle à l'API**.
+
 </div>
-
-<div class="col-span-2">
-
-| On écrit | Ça veut dire |
-| --- | --- |
-| `<script src=…>` | charge Chart.js |
-| `"graphique"` | dessine dans le `<canvas>` qui a ce nom |
-| `type: "radar"` | un graphique en toile d'araignée |
-| `labels` | le nom de chaque statistique |
-| `data` | la valeur de chaque statistique |
-| `beginAtZero` | l'échelle part de 0 |
 
 </div>
 
@@ -1705,101 +1700,107 @@ Dans `fiche.html`, **juste avant** `</body>` :
 
 <style>
 h1 { margin-bottom: 0.3rem; }
-.slidev-layout pre.slidev-code { font-size: 0.44rem !important; line-height: 1.3 !important; }
-.slidev-layout table { font-size: 0.72rem; }
-.slidev-layout td, .slidev-layout th { padding: 0.24rem 0.5rem; }
+.slidev-layout pre.slidev-code { font-size: 0.54rem !important; line-height: 1.32 !important; }
 </style>
 
 <!--
-Copier-coller autorisé pour ce script, surtout la première ligne (l'adresse
-de Chart.js).
+Si on a suivi les slides, ces fonctions sont à la suite dans main.go
+(getType a été ajouté sous getEvolutions à l'étape 5). Sinon, les déplacer
+une par une.
 
-Les deux range sont les mêmes que dans le TP 2 : on parcourt les stats, une
-fois pour les noms, une fois pour les valeurs.
-
-Les couleurs : le rouge du site, transparent à 25 % pour le remplissage.
+Pourquoi ces import dans api.go : json (Decode), fmt (Errorf), http (Client,
+Get), strings (TrimPrefix de getEvolutions), time (le Timeout du client).
 -->
 
 ---
 
-# Ce que Go écrit dans la page
+# Nettoyez les `import` de `main.go`
 
-Sur **localhost:8080/pokemon/1**, faites <span class="kbd">Ctrl</span> +
-<span class="kbd">U</span> (le code de la page), et cherchez `labels` :
+<div class="grid grid-cols-2 gap-8 mt-2">
 
-```js
-labels: ["hp", "attack", "defense", "special-attack", "special-defense", "speed", ],
-datasets: [{
-  label: "Bulbizarre",
-  data: [ 45 ,  49 ,  49 ,  65 ,  65 ,  45 , ],
+<div>
+
+`main.go` ne se sert plus de `encoding/json` ni de `time` : ils sont partis
+avec le code, dans `api.go`.
+
+En haut de `main.go`, **supprimez ces deux lignes** :
+
+<div class="file">main.go</div>
+
+```go
+import (
+	"encoding/json" // ← à supprimer
+	"fmt"
+	"html/template"
+	"log"
+	"net/http"
+	"strings"
+	"time"          // ← à supprimer
+)
 ```
 
-<div class="box good mt-4">
+</div>
 
-Le template a **remplacé** chaque `{{…}}` par les vraies valeurs de l'API.
-Chart.js reçoit du JavaScript tout prêt.
+<div>
+
+<div class="box trap">
+
+Go **refuse de démarrer** s'il reste un import qui ne sert pas :
+
+```txt
+"encoding/json" imported and not used
+"time" imported and not used
+```
 
 </div>
 
-<div class="grid grid-cols-2 gap-6 mt-4">
+<div class="box info mt-4">
 
-<div class="box info">
-<span class="box-label">Les guillemets</span>
-
-On n'a pas écrit de guillemets autour de `{{.Stat.Name}}` ni de
-`{{.NomFr}}` : dans un `<script>`, le template **les ajoute tout seul**.
+En enregistrant, VS Code **ajoute ou enlève parfois les `import` tout
+seul**. C'est normal : vérifiez seulement que vous avez la même chose que
+sur la slide.
 
 </div>
-
-<div class="box info">
-<span class="box-label">La virgule en trop</span>
-
-La dernière valeur est suivie d'une virgule : `45 , ]`. JavaScript
-l'accepte, ce n'est pas une erreur.
 
 </div>
 
 </div>
 
 <style>
-.slidev-layout pre.slidev-code { font-size: 0.62rem !important; }
+.slidev-layout pre.slidev-code { font-size: 0.6rem !important; }
 </style>
 
 <!--
-C'est la vraie sortie du template, copiée depuis le site (Go 1.27).
+Les autres import restent dans main.go : fmt (apiEnPanne, main), template
+(les pages), log (main), http (partout), strings (Numero, rechercher).
 
-html/template sait qu'il écrit dans du JavaScript : il met les textes entre
-guillemets et protège les caractères spéciaux. Même un nom avec une
-apostrophe ne casse pas le script.
-
-POUR TOI : ≈ injecter des props sérialisées en JSON dans la page.
+L'extension Go de VS Code range les import à l'enregistrement (gopls). Si
+elle est installée, ils n'ont souvent rien à faire ici.
 -->
 
 ---
 
-# Relancez la fiche
+# Relancez
 
 <div class="grid grid-cols-5 gap-8 mt-2">
 
 <div class="col-span-2">
 
-On n'a modifié que le HTML : <span class="kbd">F5</span> sur
-**localhost:8080/pokemon/1**.
+On a modifié du Go :
 
-Passez la souris sur un point : la valeur s'affiche.
+1. <span class="kbd">Ctrl</span> + <span class="kbd">C</span>, puis `go run .`
+2. Cherchez `char`, cliquez sur **Fire**, ouvrez une fiche
 
-<div class="box info mt-4">
-<span class="box-label">Essayez</span>
+<div class="box good mt-4">
 
-`/pokemon/143` (Ronflex, beaucoup de PV), `/pokemon/65` (Alakazam),
-`/pokemon/150` (Mewtwo).
+**Rien n'a changé** à l'écran : c'est exactement ce qu'on voulait.
 
 </div>
 
 <div class="box trap mt-4">
 
-Pas de graphique ? <span class="kbd">F12</span>, onglet **Console** : le
-message d'erreur y est.
+`undefined: getPokemons` ? Vous avez lancé `go run main.go`. Le **point**
+de `go run .` veut dire « **tous** les fichiers du dossier ».
 
 </div>
 
@@ -1808,12 +1809,73 @@ message d'erreur y est.
 <div class="col-span-3">
 
 <div class="box good">
-<span class="box-label">Vous devez voir, dans le bloc Statistiques</span>
+<span class="box-label">Vous devez voir : comme à l'étape 6</span>
 
 <div class="browser">
-  <div class="browser-bar">localhost:8080/pokemon/1</div>
-  <img src="/img/s3-etape-7.png" />
+  <div class="browser-bar">localhost:8080</div>
+  <img src="/img/s3-etape-6.png" />
 </div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--
+Testé le 29/11/2026 : après le découpage, /?q=char donne 3 Pokémon,
+/?type=fire 12, et /pokemon/1 la fiche de Bulbizarre.
+-->
+
+---
+
+# Le même code, trois fois
+
+<div class="grid grid-cols-2 gap-8 mt-2">
+
+<div>
+
+Ces deux lignes sont écrites **3 fois** dans `main.go` : dans `erreur`,
+`accueil` et `fiche`.
+
+```go
+tmpl := template.Must(template.ParseFiles("templates/index.html"))
+tmpl.Execute(w, page)
+```
+
+Seuls **le fichier** et **la donnée** changent.
+
+<div class="box trap mt-4">
+
+Pour changer la façon d'afficher une page, il faudrait modifier
+**3 endroits**… et on en oublie toujours un.
+
+</div>
+
+</div>
+
+<div>
+
+**Au-dessus** de `erreur`, ajoutez :
+
+<div class="file">main.go</div>
+
+```go
+func afficher(w http.ResponseWriter, fichier string, donnees any) {
+	tmpl := template.Must(template.ParseFiles("templates/" + fichier))
+	tmpl.Execute(w, donnees)
+}
+```
+
+| On écrit | Ça veut dire |
+| --- | --- |
+| `fichier string` | le nom du template : `"index.html"` |
+| `donnees any` | la donnée de la page, **de n'importe quel type** |
+| `"templates/" + fichier` | colle les deux textes |
+
+<div class="box info mt-4">
+
+`any`, vous l'avez déjà vu : c'est le `resultat any` de `appelerAPI`.
 
 </div>
 
@@ -1822,35 +1884,115 @@ message d'erreur y est.
 </div>
 
 <style>
-.browser img { max-height: 19rem; width: auto; margin: 0 auto; }
+h1 { margin-bottom: 0.3rem; }
+.slidev-layout pre.slidev-code { font-size: 0.5rem !important; }
+.slidev-layout table { font-size: 0.72rem; }
+.slidev-layout td, .slidev-layout th { padding: 0.24rem 0.5rem; }
 </style>
 
 <!--
-Les erreurs de la console :
-- "Chart is not defined" : la ligne script src mal recopiée, ou pas
-  d'Internet.
-- "Cannot read properties of null" : l'id du canvas et celui du
-  getElementById ne sont pas les mêmes.
-- "Unexpected token" : une virgule ou un crochet manquant dans le script.
+Une donnée de n'importe quel type : un string pour erreur (le message), une
+PageAccueil pour l'accueil, une PagePokemon pour la fiche.
 
-L'échelle change d'un Pokémon à l'autre (Chart.js l'adapte au plus grand
-chiffre) : pour comparer deux Pokémon, voir le bonus 3.
+POUR TOI : ≈ une fonction render(res, view, props).
 -->
 
 ---
 
-# Votre `main.go` : qui fait quoi
+# Utilisez `afficher`
 
 <div class="grid grid-cols-2 gap-8 mt-2">
 
 <div>
 
-| Partie | Ajouté aujourd'hui |
+Dans `main.go`, **remplacez** les deux lignes `tmpl` des 3 fonctions par
+**une seule** :
+
+<div class="file">main.go</div>
+
+**1.** Dans `erreur` :
+
+```go
+	afficher(w, "erreur.html", message)
+```
+
+**2.** À la fin de `accueil` :
+
+```go
+	afficher(w, "index.html", page)
+```
+
+**3.** À la fin de `fiche` :
+
+```go
+	afficher(w, "fiche.html", page)
+```
+
+</div>
+
+<div>
+
+<div class="box good">
+
+Chaque page se termine maintenant par **une ligne**, et on lit tout de
+suite **quel template** elle affiche.
+
+</div>
+
+<div class="box trap mt-4">
+
+`"templates/"` est **déjà** dans `afficher` : écrivez `"index.html"`, pas
+`"templates/index.html"`.
+
+</div>
+
+<div class="box info mt-4">
+<span class="box-label">Relancez</span>
+
+<span class="kbd">Ctrl</span> + <span class="kbd">C</span>, `go run .`,
+puis testez `/`, `/?type=fire`, `/pokemon/1` et **`/pokemon/9999`** (la page
+404 passe par `erreur`). Rien ne doit changer.
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+h1 { margin-bottom: 0.3rem; }
+.slidev-layout pre.slidev-code { font-size: 0.62rem !important; }
+</style>
+
+<!--
+Avec "templates/index.html", Go cherche templates/templates/index.html : le
+navigateur n'affiche rien, et le terminal montre
+« http: panic serving … open templates/templates/index.html ».
+
+main.go perd une cinquantaine de lignes au total (le bloc de l'API, puis
+les tmpl). Testé le 29/11/2026.
+-->
+
+---
+
+# Votre projet : qui fait quoi
+
+<div class="grid grid-cols-2 gap-8 mt-2">
+
+<div>
+
+| Fichier | Ce qu'il contient |
 | --- | --- |
-| **Les données** | `Membre`, `PokemonsDuType`, `PageAccueil`, `tousLesTypes` |
-| **Parler à l'API** | `getType` |
-| **Filtrer** | `rechercher`, `filtrerParType` |
-| **Les pages** | `accueil` lit `?q=` et `?type=` |
+| `api.go` | `client`, `appelerAPI`, les 5 fonctions `get…` |
+| `main.go` | les structs, les filtres, les pages, `afficher`, `main` |
+
+<div class="box info mt-4">
+<span class="box-label">Ajouté aujourd'hui</span>
+
+`rechercher`, `filtrerParType`, `getType`, `PageAccueil`, `tousLesTypes`,
+`afficher`
+
+</div>
 
 <div class="box info mt-4">
 <span class="box-label">Les adresses du site</span>
@@ -1867,9 +2009,15 @@ chiffre) : pour comparer deux Pokémon, voir le bonus 3.
 <span class="box-label">Backend / frontend</span>
 
 **Go** (backend) : appelle l'API, filtre, choisit la page.<br/>
-**Templates** : écrivent le HTML et les données du graphique.<br/>
-**CSS et Chart.js** (frontend) : la mise en forme et le dessin, dans le
-navigateur.
+**Templates** : écrivent le HTML.<br/>
+**CSS** (frontend) : la mise en forme, dans le navigateur.
+
+</div>
+
+<div class="box trap mt-4">
+
+`main.go` mélange encore structs, filtres et pages : vous le rangerez
+**entièrement** dans le TP 3.
 
 </div>
 
@@ -1884,6 +2032,10 @@ github.com/ynov-vinsonneau-antoine/b1-go-web-api-pokedex
 </div>
 
 </div>
+
+<style>
+.slidev-layout table { font-size: 0.74rem; }
+</style>
 
 <!--
 Celui qui est perdu compare son code avec la branche seance-3, fonction par
@@ -1903,133 +2055,19 @@ fonction.
 | `syntax error: unexpected keyword type` | une variable appelée `type` : écrivez `nomType`, `leType` |
 | `0 Pokémon de type fire` | ``json:"pokemon"`` (deux fois), et `membre.Pokemon.Name` |
 | Les badges sont soulignés | la règle `.type` du CSS (`text-decoration: none`) |
-| Pas de graphique | <span class="kbd">F12</span> > Console : la ligne `<script src>`, et `"graphique"` écrit pareil deux fois |
+| `undefined: getPokemons` | lancez `go run .` (avec le point), pas `go run main.go` |
+| `"time" imported and not used` | supprimez cet import dans `main.go` |
+| `open templates/templates/…` | dans `afficher(…)`, écrivez `"index.html"`, sans `templates/` |
 | `bind: address already in use` | un autre serveur tourne encore : <span class="kbd">Ctrl</span> + <span class="kbd">C</span> dans l'autre terminal |
 
 <style>
-.slidev-layout table { font-size: 0.66rem; }
-.slidev-layout td, .slidev-layout th { padding: 0.22rem 0.6rem; }
+h1 { margin-bottom: 0.3rem; }
+.slidev-layout table { font-size: 0.6rem; }
+.slidev-layout td, .slidev-layout th { padding: 0.16rem 0.6rem; }
 </style>
 
 <!--
 La slide à garder ouverte pendant que tu circules.
--->
-
----
-
-# Bonus 1 et 2
-
-<div class="grid grid-cols-2 gap-8 mt-2 text-left">
-
-<div>
-
-**1. Garder le type pendant la recherche**
-
-Dans le formulaire, ajoutez :
-
-<div class="file">templates/index.html</div>
-
-```html
-<input type="hidden" name="type" value="{{.Type}}">
-```
-
-Sur `/?type=fire`, chercher `char` donne `/?q=char&type=fire` : les
-Charmander **de feu**.
-
-</div>
-
-<div>
-
-**2. Chercher par numéro**
-
-Ajoutez `"strconv"` dans `import`, puis remplacez le `if` de `rechercher` :
-
-<div class="file">main.go</div>
-
-```go
-if strings.Contains(pokemon.Name, strings.ToLower(recherche)) ||
-	strconv.Itoa(pokemon.ID) == recherche {
-```
-
-`25` trouve Pikachu. **`||`** veut dire « ou ».
-
-</div>
-
-</div>
-
-<style>
-.slidev-layout pre.slidev-code { font-size: 0.5rem !important; }
-</style>
-
-<!--
-Bonus 1 : un champ caché (hidden) envoie le type avec la recherche. Sur
-l'accueil normal, il envoie type= vide : Go ne filtre pas, car on teste
-nomType != "".
-
-Bonus 2 : strconv.Itoa transforme le nombre 25 en texte "25", pour le
-comparer à la recherche.
-
-Les deux testés le 27/11/2026 : /?q=25 donne Pikachu, /?q=char&type=fire
-donne les 3.
--->
-
----
-
-# Bonus 3 : changer le graphique
-
-<div class="grid grid-cols-2 gap-8 mt-2">
-
-<div>
-
-**Une échelle fixe**, pour comparer deux Pokémon. Dans le script, remplacez
-la ligne `scales` :
-
-<div class="file">templates/fiche.html</div>
-
-```js
-scales: { r: { min: 0, max: 255 } }
-```
-
-**Des barres** : `"radar"` devient **`"bar"`**, et `r` devient **`y`** :
-
-<div class="file">templates/fiche.html</div>
-
-```js
-type: "bar",
-…
-scales: { y: { min: 0, max: 255 } }
-```
-
-</div>
-
-<div>
-
-<div class="box good">
-<span class="box-label">Avec des barres, sur Ronflex</span>
-
-<div class="browser">
-  <div class="browser-bar">localhost:8080/pokemon/143</div>
-  <img src="/img/s3-bonus-barres.png" />
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<style>
-.slidev-layout pre.slidev-code { font-size: 0.62rem !important; }
-</style>
-
-<!--
-255 est la plus grande valeur possible d'une statistique.
-
-r est l'axe du radar (du centre vers le bord), y l'axe vertical des barres.
-Avec "bar" mais r, une graduation parasite apparaît en haut du graphique.
-
-Les types de graphique de Chart.js : bar, line, radar, pie, doughnut,
-polarArea…
 -->
 
 ---
@@ -2044,24 +2082,25 @@ polarArea…
 - **4 endpoints** de l'API : la liste, un Pokémon, son espèce, un type
 - des **structs** qui décrivent du JSON, même imbriqué
 - des pages d'erreur **404** et **500**, et un **timeout**
-- aujourd'hui : une **recherche**, un **filtre par type**, un **graphique**
+- aujourd'hui : une **recherche**, un **filtre par type**, et un code
+  **rangé**
 
 </div>
 
 <div>
 
 <div class="box info">
-<span class="box-label">Le TP</span>
+<span class="box-label">Le TP 3</span>
 
-Faites la même chose sur **votre site du TP 1**, avec votre API : une
-recherche, un filtre, un graphique.
+Sur votre Pokédex : rangez **tout** `main.go`, gardez le type pendant la
+recherche, et ajoutez un **graphique** des statistiques.
 
 </div>
 
 <div class="box good mt-4">
 <span class="box-label">Gardez votre dossier pokedex-s3</span>
 
-C'est votre modèle : tout ce dont vous avez besoin pour le TP y est.
+C'est le point de départ du TP 3.
 
 </div>
 
@@ -2070,8 +2109,8 @@ C'est votre modèle : tout ce dont vous avez besoin pour le TP y est.
 </div>
 
 <!--
-Le TP de la séance 3 est sur leur propre site (celui du TP 1, avec une
-autre API) : c'est ce qui est noté.
+Le TP 3 est sur le Pokédex (diapo-tp3.md) : factorisation complète, type
+gardé pendant la recherche, graphique Chart.js.
 
 4 endpoints : pokemon?limit=151, pokemon/{id}, pokemon-species/{id},
 type/{nom}. Plus evolution-chain dans le corrigé du TP 2.
