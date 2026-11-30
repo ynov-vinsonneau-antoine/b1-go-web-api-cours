@@ -21,7 +21,7 @@ inventer. Chaque séance ajoute un morceau **visible dans le navigateur**.
 | `diapo-2.md` | **La fiche d'un Pokémon** | une fiche par Pokémon avec son nom français et ses types, et les erreurs (Pokémon introuvable, API en panne) | ✅ écrit, vérifié |
 | `diapo-3.md` | **Filtres et code rangé** | une recherche, un filtre par type, et `main.go` en partie découpé (`api.go`, `afficher`) | ✅ écrit, vérifié |
 | `diapo-tp2.md` | **TP de la séance 2** (1h30) | la fiche complète : talents cachés, taille, stats, espèce, évolutions | ✅ écrit, corrigé testé |
-| `diapo-tp3.md` | **TP de la séance 3** (1h30) | tout `main.go` rangé en fichiers, le type gardé pendant la recherche, le graphique Chart.js | ✅ écrit, corrigé testé (date limite à définir) |
+| `diapo-tp3.md` | **TP de la séance 3** (1h30) | tout le projet rangé en fichiers, les noms en anglais, le graphique radar Chart.js, la recherche sur deux types (individuel) | ✅ écrit, corrigé testé (rendu le 1er janvier 2027) |
 
 ## Lancer
 
@@ -235,7 +235,7 @@ la salle, et les captures correspondent pour tous.
   `seance-3` (le projet de fin de séance, annoncé slide 41) a été mise à
   jour en local le 29/11/2026 : `api.go` + `afficher`, sans le graphique.
   En ligne, elle contient encore l'ancienne étape 7 avec Chart.js, qui
-  donnerait le corrigé du niveau 3 du TP 3. `tp-3` (le corrigé du TP 3)
+  donnerait le corrigé de la consigne 3 du TP 3. `tp-3` (le corrigé du TP 3)
   n'existe qu'en local. La branche `tp-2` est déjà en ligne.
 
 ### Les choix « au plus simple »
@@ -263,7 +263,7 @@ la salle, et les captures correspondent pour tous.
 - **On ne range qu'une partie de `main.go` en cours** : le code de l'API
   dans `api.go` (un bloc d'un seul tenant, si les slides ont été suivies),
   et une fonction `afficher` pour les 3 répétitions de `template.Must` +
-  `Execute`. Le reste du découpage est le niveau 1 du TP 3. Rien ne change
+  `Execute`. Le reste du découpage est la consigne 1 du TP 3. Rien ne change
   à l'écran : la capture de l'étape 6 sert de référence.
 - **Les `import` sont dits explicitement** : `main.go` perd
   `encoding/json` et `time`, sinon Go refuse de démarrer. L'extension Go de
@@ -290,22 +290,23 @@ used`, `undefined: getPokemons` (avec `go run main.go`), et
 
 ## TP 3 · Le Pokédex rangé
 
-**10 slides, 1h30, en groupe de 3**, sur le dossier `pokedex-s3` de la
-séance 3. Pas de bonus.
+**8 slides, 1h30, individuel**, sur le dossier `pokedex-s3` de la
+séance 3. Pas de niveaux : 4 consignes. **Rendu le 1er janvier 2027.**
 
-| Niveau | Consigne | Corrigé (dans les notes) |
-|---|---|---|
-| **1** | ranger tout `main.go` : `main.go` ne garde que `main` | `modeles.go`, `francais.go`, `filtres.go`, `pages.go` (+ `api.go` du cours) |
-| **2** | garder le type pendant la recherche | `<input type="hidden" name="type" value="{{.Type}}">` |
-| **3** | le graphique radar des statistiques (Chart.js), squelette du script donné | l'ancienne étape 7 de la séance 3 |
+| Consigne | Corrigé (dans les notes) |
+|---|---|
+| **1** ranger tout le projet : `main.go` ne garde que `main` | `modeles.go`, `francais.go`, `filtres.go`, `pages.go` (+ `api.go` du cours) |
+| **2** tous les noms de variables et de fonctions en anglais (bonne pratique) | exemples dans les notes (`recherche` → `search`, `rechercher` → `searchPokemons`…). Champs des structs et templates non concernés |
+| **3** le graphique radar des statistiques (Chart.js), squelette du script donné | l'ancienne étape 7 de la séance 3 |
+| **4** la recherche sur deux types, gardés pendant la recherche | les types choisis entourés (`.type.choisi`), Go prépare le lien de chaque type (`filtresDeTypes`), deux champs cachés `type1` / `type2` dans le formulaire |
 
-Corrigé testé le 29/11/2026 : le découpage complet passe `go vet`, `main.go`
-fait 17 lignes. `/?q=pi` donne 9 Pokémon, `/?q=pi&type=electric` Pikachu
-seul, `/?q=pi&type=fire` Vulpix et Rapidash. Le graphique écrit bien
-`labels: ["hp", …]`, `label: "Bulbizarre"`, `data: [ 45 , … ]`.
+Consigne 4 testée le 30/11/2026 (`go vet` sans erreur) : fire + flying
+donne Charizard et Moltres, grass + poison 9, water + ice 3, fire + water 0,
+`q=char` + fire + flying Charizard. Les types choisis restent entourés, un clic dessus les enlève.
+Capture : `public/img/tp3-double-type.png`.
 
 - Vérifier que le réseau de l'école laisse passer **`cdn.jsdelivr.net`** :
-  Chart.js y est chargé (niveau 3).
+  Chart.js y est chargé (consigne 3).
 - La recherche par numéro (ancien bonus 2) et l'échelle fixe / les barres
   (ancien bonus 3) ont été retirées. `s3-bonus-barres.png` ne sert plus.
 
@@ -319,7 +320,7 @@ seul, `/?q=pi&type=fire` Vulpix et Rapidash. Le graphique écrit bien
 | Séparation frontend/backend | ✅ 1 (Go / templates / static) · ✅ 2 (slide « qui fait quoi ») · ✅ 3 (Go / templates / CSS, et `main.go` découpé par rôle à l'étape 7) |
 | Erreurs HTTP (404, 500, timeout) | ✅ 2 (étapes 5, 6) |
 | Filtres (le syllabus dit : géolocalisation, dates, relations) | ✅ 3 : recherche (étape 3) et filtre par type (étape 5, `/type/{nom}`, la relation Pokémon ↔ type) |
-| Visualisations (carte, graphique) | ✅ TP 3 : graphique des statistiques avec Chart.js (niveau 3) |
+| Visualisations (carte, graphique) | ✅ TP 3 : graphique radar des statistiques avec Chart.js (consigne 3) |
 
 PokéAPI n'a pas de géolocalisation : la « carte » du syllabus devient un
 graphique. Le filtre par type couvre les « relations entre entités ».

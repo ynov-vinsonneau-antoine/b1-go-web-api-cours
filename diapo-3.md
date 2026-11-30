@@ -1625,7 +1625,7 @@ Le mot : factoriser (ou refactoriser). On améliore le code sans changer ce
 que fait le programme.
 
 Aujourd'hui, on ne range qu'une partie, pour montrer la méthode. Le reste
-(les structs, les filtres, les pages) est le niveau 1 du TP 3.
+(les structs, les filtres, les pages) est la consigne 1 du TP 3.
 
 C'est pour ça qu'on lance go run . depuis la séance 1 : le point veut dire
 « tout le dossier ».
@@ -2092,8 +2092,8 @@ La slide à garder ouverte pendant que tu circules.
 <div class="box info">
 <span class="box-label">Le TP 3</span>
 
-Sur votre Pokédex : rangez **tout** `main.go`, gardez le type pendant la
-recherche, et ajoutez un **graphique** des statistiques.
+Sur votre Pokédex : rangez **tout** le projet, ajoutez un **graphique**
+des statistiques, et une recherche sur **deux types**.
 
 </div>
 
@@ -2109,8 +2109,8 @@ C'est le point de départ du TP 3.
 </div>
 
 <!--
-Le TP 3 est sur le Pokédex (diapo-tp3.md) : factorisation complète, type
-gardé pendant la recherche, graphique Chart.js.
+Le TP 3 est sur le Pokédex (diapo-tp3.md) : factorisation complète,
+graphique radar Chart.js, recherche sur deux types. Rendu le 1er janvier 2027.
 
 4 endpoints : pokemon?limit=151, pokemon/{id}, pokemon-species/{id},
 type/{nom}. Plus evolution-chain dans le corrigé du TP 2.
